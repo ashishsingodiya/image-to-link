@@ -1,0 +1,35 @@
+{
+  "name": "@imglink/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./schema": "./src/schema.ts"
+  },
+  "scripts": {
+    "lint": "eslint --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "push": "pnpm with-env drizzle-kit push",
+    "generate": "pnpm with-env drizzle-kit generate",
+    "migrate": "pnpm with-env drizzle-kit migrate",
+    "studio": "pnpm with-env drizzle-kit studio",
+    "with-env": "dotenv -e ../../.env --"
+  },
+  "dependencies": {
+    "@t3-oss/env-core": "^0.13.11",
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^4.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@imglink/eslint-config": "workspace:*",
+    "@imglink/typescript-config": "workspace:*",
+    "@types/node": "^24.19.5",
+    "dotenv-cli": "^11.1.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.9.1",
+    "typescript": "7.1.2"
+  }
+}

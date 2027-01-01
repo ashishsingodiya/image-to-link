@@ -8,7 +8,13 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "check-types": "turbo run check-types",
-    "prepare": "husky"
+    "prepare": "husky",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:push": "pnpm --filter @imglink/db push",
+    "db:generate": "pnpm --filter @imglink/db generate",
+    "db:migrate": "pnpm --filter @imglink/db migrate",
+    "db:studio": "pnpm --filter @imglink/db studio"
   },
   "lint-staged": {
     "*": "prettier --write --ignore-unknown"

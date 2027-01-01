@@ -11,9 +11,9 @@
   "devDependencies": {
     "@imglink/eslint-config": "workspace:*",
     "@imglink/typescript-config": "workspace:*",
-    "@types/node": "^24.19.5",
-    "eslint": "^10.9.1",
-    "typescript": "7.1.2"
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
   },
   "dependencies": {
     "nanoid": "^6.0.2"

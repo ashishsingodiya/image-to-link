@@ -26,11 +26,11 @@
     "@imglink/eslint-config": "workspace:^",
     "@imglink/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^24.19.5",
+    "@types/node": "catalog:",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv-cli": "^11.1.0",
-    "eslint": "^10",
-    "typescript": "7.1.2"
+    "eslint": "catalog:",
+    "typescript": "catalog:"
   }
 }

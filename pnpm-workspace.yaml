@@ -8,3 +8,9 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   msw: false
+
+catalog:
+  "@types/node": ^24.19.5
+  eslint: ^10.9.1
+  typescript: ^6.0.3
+  zod: ^4.6.7

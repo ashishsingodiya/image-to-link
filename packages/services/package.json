@@ -1,0 +1,23 @@
+{
+  "name": "@imglink/services",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "lint": "eslint --max-warnings 0"
+  },
+  "type": "module",
+  "exports": "./src/index.ts",
+  "devDependencies": {
+    "@imglink/eslint-config": "workspace:*",
+    "@imglink/typescript-config": "workspace:*",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.9.1",
+    "typescript": "7.1.2"
+  },
+  "dependencies": {
+    "@imglink/db": "workspace:*",
+    "@imglink/shared": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

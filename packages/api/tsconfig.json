@@ -1,0 +1,10 @@
+{
+  "extends": "@imglink/typescript-config/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2022"],
+    "types": ["node"]
+  },
+  "include": ["."],
+  "exclude": ["node_modules", "drizzle"]
+}

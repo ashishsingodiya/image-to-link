@@ -2,7 +2,13 @@
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
   "globalDependencies": [".env"],
-  "globalEnv": ["POSTGRES_URL"],
+  "globalEnv": [
+    "AUTH_GOOGLE_CLIENT_ID",
+    "AUTH_GOOGLE_CLIENT_SECRET",
+    "BETTER_AUTH_SECRET",
+    "NEXT_PUBLIC_APP_URL",
+    "POSTGRES_URL"
+  ],
   "globalPassThroughEnv": ["NODE_ENV", "CI", "SKIP_ENV_VALIDATION"],
   "tasks": {
     "build": {

@@ -16,6 +16,7 @@
     "typescript": "catalog:"
   },
   "dependencies": {
+    "@imglink/auth": "workspace:*",
     "@imglink/services": "workspace:*",
     "@imglink/shared": "workspace:*",
     "@trpc/server": "^11.37.2",

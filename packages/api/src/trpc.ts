@@ -1,13 +1,15 @@
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 
+import { auth } from "@imglink/auth";
 import { ServiceError } from "@imglink/services";
 
-export function createTRPCContext(opts: { headers: Headers }) {
-  return { headers: opts.headers };
+export async function createTRPCContext(opts: { headers: Headers }) {
+  const session = await auth.api.getSession({ headers: opts.headers });
+  return { headers: opts.headers, session };
 }
 
-export type Context = ReturnType<typeof createTRPCContext>;
+export type Context = Awaited<ReturnType<typeof createTRPCContext>>;
 
 const t = initTRPC.context<Context>().create({
   transformer: superjson,
@@ -32,3 +34,19 @@ const serviceErrorMiddleware = t.middleware(async ({ next }) => {
 
 export const createTRPCRouter = t.router;
 export const publicProcedure = t.procedure.use(serviceErrorMiddleware);
+
+/** Any signed-in user. `ctx.session` always exists here. */
+export const protectedProcedure = publicProcedure.use(({ ctx, next }) => {
+  if (!ctx.session) {
+    throw new TRPCError({ code: "UNAUTHORIZED", message: "Please sign in" });
+  }
+  return next({ ctx: { session: ctx.session } });
+});
+
+/** Admins only. */
+export const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.session.user.role !== "admin") {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Admins only" });
+  }
+  return next();
+});

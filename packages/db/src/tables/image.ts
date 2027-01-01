@@ -1,6 +1,8 @@
 import { sql } from "drizzle-orm";
 import { index, pgEnum, pgTable } from "drizzle-orm/pg-core";
 
+import { user } from "./auth";
+
 export const imageStatus = pgEnum("image_status", ["pending", "ready"]);
 
 export const image = pgTable(
@@ -11,6 +13,7 @@ export const image = pgTable(
       .primaryKey()
       .default(sql`uuidv7()`),
     publicId: t.text().notNull().unique(),
+    userId: t.text().references(() => user.id, { onDelete: "restrict" }),
     status: imageStatus().notNull().default("pending"),
     mimeType: t.text().notNull(),
     sizeBytes: t.integer().notNull(),
@@ -21,5 +24,8 @@ export const image = pgTable(
     lastViewedAt: t.timestamp({ withTimezone: true }),
     createdAt: t.timestamp({ withTimezone: true }).notNull().defaultNow(),
   }),
-  (table) => [index("image_expires_at_idx").on(table.expiresAt)],
+  (table) => [
+    index("image_user_id_idx").on(table.userId),
+    index("image_expires_at_idx").on(table.expiresAt),
+  ],
 );

@@ -1,0 +1,16 @@
+{
+  "plugins": [
+    "@ianvs/prettier-plugin-sort-imports",
+    "prettier-plugin-tailwindcss"
+  ],
+  "tailwindStylesheet": "./packages/ui/src/styles/globals.css",
+  "tailwindFunctions": ["cn", "cva"],
+  "importOrder": [
+    "<THIRD_PARTY_MODULES>",
+    "",
+    "^@imglink/(.*)$",
+    "",
+    "^@/(.*)$",
+    "^[./]"
+  ]
+}

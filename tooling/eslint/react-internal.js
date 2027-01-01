@@ -1,5 +1,6 @@
 import pluginReactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
+
 import { config as baseConfig } from "./base.js";
 
 /**

@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     "@imglink/db",
     "@imglink/services",
     "@imglink/shared",
+    "@imglink/storage",
     "@imglink/ui",
   ],
 };

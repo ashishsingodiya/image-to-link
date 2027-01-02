@@ -43,7 +43,9 @@ export default async function ImagePage({
         <CardHeader>
           <CardTitle>{image.publicId}</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-2">
+          {/* eslint-disable-next-line @next/next/no-img-element -- Next.js must not cache or resize shared images */}
+          <img src={image.imageUrl} alt="Shared image" className="w-full" />
           <p>Type: {image.mimeType}</p>
           <p>Size: {Math.ceil(image.sizeBytes / 1024)} KB</p>
           <p>Expires: {image.expiresAt?.toISOString() ?? "Never"}</p>

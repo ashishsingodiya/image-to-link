@@ -18,6 +18,7 @@
   "dependencies": {
     "@imglink/db": "workspace:*",
     "@imglink/shared": "workspace:*",
+    "@imglink/storage": "workspace:*",
     "zod": "catalog:"
   }
 }

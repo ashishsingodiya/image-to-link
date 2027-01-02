@@ -3,6 +3,7 @@ import { db } from "@imglink/db/client";
 import { image } from "@imglink/db/schema";
 
 import { ServiceError } from "../errors";
+import { getImageUrl } from "../lib/image-file";
 import { getPublicImageInputSchema, type GetPublicImageInput } from "./schemas";
 
 export async function getPublicImage(payload: GetPublicImageInput) {
@@ -29,5 +30,5 @@ export async function getPublicImage(payload: GetPublicImageInput) {
     throw new ServiceError("NOT_FOUND", "Image not found or expired");
   }
 
-  return found;
+  return { ...found, imageUrl: getImageUrl(publicId, found.mimeType) };
 }

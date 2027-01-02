@@ -18,6 +18,7 @@
     "with-env": "dotenv -e ../../.env --"
   },
   "dependencies": {
+    "@imglink/shared": "workspace:*",
     "@t3-oss/env-core": "^0.13.11",
     "drizzle-orm": "^0.45.4",
     "postgres": "^4.4.0",

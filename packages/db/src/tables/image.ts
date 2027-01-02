@@ -1,6 +1,8 @@
 import { sql } from "drizzle-orm";
 import { index, pgEnum, pgTable } from "drizzle-orm/pg-core";
 
+import type { ImageType } from "@imglink/shared";
+
 import { user } from "./auth";
 
 export const imageStatus = pgEnum("image_status", ["pending", "ready"]);
@@ -15,7 +17,7 @@ export const image = pgTable(
     publicId: t.text().notNull().unique(),
     userId: t.text().references(() => user.id, { onDelete: "restrict" }),
     status: imageStatus().notNull().default("pending"),
-    mimeType: t.text().notNull(),
+    mimeType: t.text().$type<ImageType>().notNull(),
     sizeBytes: t.integer().notNull(),
     width: t.integer(),
     height: t.integer(),

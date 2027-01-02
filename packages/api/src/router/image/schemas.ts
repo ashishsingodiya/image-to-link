@@ -8,6 +8,7 @@ export const imageByPublicIdInputSchema = z.object({
 
 export const publicImageOutputSchema = z.object({
   publicId: z.string(),
+  imageUrl: z.url(),
   mimeType: z.string(),
   sizeBytes: z.number(),
   width: z.number().nullable(),

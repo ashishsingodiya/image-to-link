@@ -11,8 +11,6 @@ export const publicImageOutputSchema = z.object({
   imageUrl: z.url(),
   mimeType: z.string(),
   sizeBytes: z.number(),
-  width: z.number().nullable(),
-  height: z.number().nullable(),
   expiresAt: z.date().nullable(),
   createdAt: z.date(),
 });

@@ -19,8 +19,6 @@ export async function getPublicImage(payload: GetPublicImageInput) {
       publicId: true,
       mimeType: true,
       sizeBytes: true,
-      width: true,
-      height: true,
       expiresAt: true,
       createdAt: true,
     },

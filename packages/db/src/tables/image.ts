@@ -19,11 +19,7 @@ export const image = pgTable(
     status: imageStatus().notNull().default("pending"),
     mimeType: t.text().$type<ImageType>().notNull(),
     sizeBytes: t.integer().notNull(),
-    width: t.integer(),
-    height: t.integer(),
-    deleteTokenHash: t.text(),
     expiresAt: t.timestamp({ withTimezone: true }),
-    lastViewedAt: t.timestamp({ withTimezone: true }),
     createdAt: t.timestamp({ withTimezone: true }).notNull().defaultNow(),
   }),
   (table) => [

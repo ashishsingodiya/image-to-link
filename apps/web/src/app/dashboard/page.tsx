@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { getSession } from "@/auth/server";
 import { SignOutButton } from "@/features/auth/components/sign-out-button";
+import { ImageList } from "@/features/image/components/image-list";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -20,6 +21,8 @@ export default async function DashboardPage() {
         {session.user.email} · {session.user.role}
       </p>
       <SignOutButton />
+      <h2 className="text-lg font-semibold">Your images</h2>
+      <ImageList />
     </main>
   );
 }

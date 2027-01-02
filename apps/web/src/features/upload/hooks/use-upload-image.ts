@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { isImageType, MAX_IMAGE_BYTES } from "@imglink/shared";
@@ -9,6 +9,7 @@ import { useTRPC } from "@/trpc/react";
 /** Runs the three parts of an upload, one after the other. */
 export function useUploadImage() {
   const trpc = useTRPC();
+  const queryClient = useQueryClient();
   const [progress, setProgress] = useState(0);
   const createUpload = useMutation(trpc.upload.create.mutationOptions());
   const completeUpload = useMutation(
@@ -48,6 +49,8 @@ export function useUploadImage() {
       // Part 3: ask our server to check the file and make it live.
       return completeUpload.mutateAsync({ publicId });
     },
+    onSuccess: () =>
+      queryClient.invalidateQueries(trpc.image.listMine.infiniteQueryFilter()),
   });
 
   return { ...upload, progress };

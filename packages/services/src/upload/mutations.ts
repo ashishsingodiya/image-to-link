@@ -18,6 +18,9 @@ import {
   type CreateUploadInput,
 } from "./schemas";
 
+// Short, so that a deleted image disappears within about 5 minutes.
+const IMAGE_CACHE_CONTROL = "public, max-age=300";
+
 /** Part 1: save a pending image and return a link to upload the file to. */
 export async function createUpload(payload: CreateUploadInput) {
   const { userId, mimeType, sizeBytes } =
@@ -78,6 +81,7 @@ export async function completeUpload(payload: CompleteUploadInput) {
       bucket: "live",
       key: getImageFileName(publicId, mimeType),
       mimeType,
+      cacheControl: IMAGE_CACHE_CONTROL,
     },
   });
 

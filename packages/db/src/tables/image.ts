@@ -27,7 +27,7 @@ export const image = pgTable(
     createdAt: t.timestamp({ withTimezone: true }).notNull().defaultNow(),
   }),
   (table) => [
-    index("image_user_id_idx").on(table.userId),
+    index("image_user_id_id_idx").on(table.userId, table.id),
     index("image_expires_at_idx").on(table.expiresAt),
   ],
 );

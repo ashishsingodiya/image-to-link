@@ -1,5 +1,6 @@
 import {
   CopyObjectCommand,
+  DeleteObjectCommand,
   GetObjectCommand,
   PutObjectCommand,
 } from "@aws-sdk/client-s3";
@@ -56,7 +57,12 @@ export async function readObjectStart(opts: {
 /** Copies a file. Fails if it changed since we read it (`etag`). */
 export async function copyObject(opts: {
   from: { bucket: StorageBucket; key: string; etag: string };
-  to: { bucket: StorageBucket; key: string; mimeType: string };
+  to: {
+    bucket: StorageBucket;
+    key: string;
+    mimeType: string;
+    cacheControl: string;
+  };
 }) {
   const { from, to } = opts;
   await s3Client.send(
@@ -67,6 +73,20 @@ export async function copyObject(opts: {
       Key: to.key,
       MetadataDirective: "REPLACE",
       ContentType: to.mimeType,
+      CacheControl: to.cacheControl,
+    }),
+  );
+}
+
+/** Deletes a file. Does nothing if it is already gone. */
+export async function deleteObject(opts: {
+  bucket: StorageBucket;
+  key: string;
+}) {
+  await s3Client.send(
+    new DeleteObjectCommand({
+      Bucket: getBucketName(opts.bucket),
+      Key: opts.key,
     }),
   );
 }
